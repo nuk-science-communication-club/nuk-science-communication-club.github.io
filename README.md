@@ -17,6 +17,15 @@ npm run build    # 輸出到 dist/
 
 ## 幹部最常做的事
 
+### 更新家長專區與 LINE 連結
+
+固定入口為 `/parents/`，各期沿用同一網址。LINE 可直接連到 `#camp`（營隊）、`#courses`（課程與費用）、`#registration`（報名流程）、`#gallery`（成果）、`#team`（團隊）或 `#faq`（接送、安全與退費）。
+
+1. 編輯 `src/data/camp.ts`。逐項核對日期、招生年級、費用、課程、名額、表單、簡章、官方 LINE、繳費步驟和 FAQ。師資只填可公開且已確認的資訊。
+2. 將新一期核准的 PDF 與同版 PNG 預覽放入 `public/camps/`，使用新檔名並更新 `poster`、`preview`。核對海報 QR Code 和頁面連結是否指向同一份表單與官方 LINE。
+3. 目前表單與簡章的匯款戶名、退費匯費負擔說明不一致。兩份來源統一後，才清空 `paymentNote` 並更新退費問答。網站不存放匯款帳號或報名資料。
+4. 執行 `npm run build`、`npm run preview`，在手機與桌面檢查連結。截止後請更新報名說明，勿沿用舊梯次繳費指示。
+
 ### 1. 新增一個活動／專案
 
 1. 複製 `src/content/projects/_TEMPLATE.md`

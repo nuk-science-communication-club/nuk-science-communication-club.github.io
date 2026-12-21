@@ -1,0 +1,242 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Blob from '../components/Blob.astro';
+import Photo from '../components/Photo.astro';
+import { camp } from '../data/camp';
+import { getProjects, url } from '../scripts/utils';
+
+const projects = await getProjects();
+const stories = projects.filter(({ id }) => ['nanan-elementary-camp', '2026-science-camps'].includes(id));
+const links = [
+  ['registration', '報名流程'], ['courses', '課程費用'], ['gallery', '歷屆成果'],
+  ['team', '講師助教'], ['faq', '常見問題'],
+];
+const facts = [
+  { icon: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 15h2m4 0h2', text: camp.dates },
+  { icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2', text: camp.time },
+  { icon: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z', text: camp.place },
+  { icon: 'M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M17 4a4 4 0 0 1 0 8m2 4q3 1 3 5', text: camp.grades + ' · ' + camp.fee },
+];
+---
+<Layout title="家長專區｜營隊與報名" description={`國立高雄大學科學傳播社｜${camp.season}${camp.name}「${camp.theme}」，${camp.grades}。查看課程、費用、線上報名、教學成果與接送退費說明。`}>
+  <section class="hero section--dark" id="camp">
+    <Blob class="orbit" shape={2} color="rgba(47,107,255,.45)" />
+    <div class="wrap hero-grid">
+      <div class="title">
+        <p class="eyebrow">家長專區 / {camp.season}</p>
+        <h1>{camp.name}<span>{camp.theme}</span></h1>
+      </div>
+      <a class="poster" href={url(camp.poster)} target="_blank" rel="noopener">
+        <img src={url(camp.preview)} alt={camp.name + '招生海報（開啟 PDF）'} width="1190" height="1684" />
+      </a>
+      <div class="info">
+        <ul>
+          {facts.map(({ icon, text }) => (
+            <li>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon} /></svg>
+              {text}
+            </li>
+          ))}
+        </ul>
+        <p class="deadline">報名至 {camp.deadline}，額滿提前截止。<a href={camp.line}>LINE 查名額 ↗</a></p>
+        <div class="actions">
+          <a class="btn btn--lime" href={camp.form} target="_blank" rel="noopener">線上報名表 ↗</a>
+          <a class="btn btn--ghost" href={camp.brochure} target="_blank" rel="noopener">活動簡章 ↗</a>
+          <a class="pdf" href={url(camp.poster)} target="_blank" rel="noopener">招生海報 PDF ↗</a>
+        </div>
+        {camp.paymentNote && <a class="notice" href="#registration">匯款前請先確認戶名，查看報名流程 ↓</a>}
+      </div>
+    </div>
+  </section>
+  <nav class="index" aria-label="家長專區快速導覽">
+    <div class="wrap">
+      {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </div>
+  </nav>
+
+  <section id="courses" class="section section--white">
+    <div class="wrap">
+      <h2>課程與費用</h2>
+      <p>{camp.intro}</p>
+      <div class="grid grid-2">
+        {camp.lessons.map((lesson) => (
+          <article>
+            <span class="en">{lesson.date}</span>
+            <div><h3>{lesson.title}</h3><p>{lesson.text}</p></div>
+          </article>
+        ))}
+      </div>
+      <p class="fees"><strong>{camp.grades}，一般價 {camp.fee}，{camp.discount}。</strong>{camp.meals}</p>
+    </div>
+  </section>
+
+  <section id="registration" class="section section--ice">
+    <div class="wrap">
+      <h2>報名流程</h2>
+      <p>報名至 {camp.deadline}，{camp.capacity}。依完成報名及繳費的順序保留名額，額滿提前截止。</p>
+      {camp.paymentNote && <p class="warning"><strong>匯款提醒　</strong>{camp.paymentNote}</p>}
+      <ol class="grid">
+        {camp.steps.map((step, i) => (
+          <li><h3><span class="en">{i + 1}</span>{step.title}</h3><p>{step.text}</p></li>
+        ))}
+      </ol>
+      <div class="actions">
+        <a class="btn btn--primary" href={camp.line}>詢問官方 LINE ↗</a>
+        <a class="btn btn--ghost" href={camp.form} target="_blank" rel="noopener">線上報名表 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="gallery">
+    <div class="wrap">
+      <h2>歷屆教學照片與成果</h2>
+      <div class="grid grid-2">
+        {stories.map(({ id, data }) => (
+          <a class="story" href={url(`projects/${id}/`)}>
+            <Photo src={data.coverImage} alt={data.coverAlt} ratio="16 / 9" />
+            <h3>{data.year} {data.title} <span aria-hidden="true">→</span></h3>
+            <p>{data.about}</p>
+          </a>
+        ))}
+      </div>
+      <a class="more" href={url('projects/#activities')}>所有活動紀錄 →</a>
+    </div>
+  </section>
+  <section id="team" class="section section--white">
+    <div class="wrap split">
+      <div>
+        <h2>講師與助教</h2>
+        <Photo src="images/projects/2026/lesson.jpg" alt="科學傳播社員共同試做角運動實驗教案" ratio="16 / 9" />
+      </div>
+      <div>
+        <p>國立高雄大學科學傳播社的社員在社課裡試做實驗、練習講解，也會在上課前和夥伴一起試教。</p>
+        <p><strong>講師</strong>負責設計教案、示範和講解。例如在蚵寮國中，講師先做實驗讓學生觀察，再用圖解說明原理。</p>
+        <p><strong>助教</strong>陪孩子分組實作。在南安國小自走車營，社員協助 24 位學生操作程式、測試車子能不能沿著軌道行駛。</p>
+        <p>{camp.teamNote} <a href={camp.line}>詢問本期師資 ↗</a></p>
+        <a class="more" href={url('projects/2026-club-training/')}>社員培訓紀錄 →</a>
+        <a class="more" href={url('projects/2026-school-programs/')}>校園教學紀錄 →</a>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="section section--ice">
+    <div class="wrap split">
+      <div>
+        <h2>常見問題</h2>
+        <p>{camp.season}・{camp.theme}</p>
+        <a href={camp.brochure} target="_blank" rel="noopener">閱讀簡章與附件 ↗</a>
+      </div>
+      <div>
+        {camp.faq.map(({ question, answers }) => (
+          <details>
+            <summary>{question}</summary>
+            {answers.map((answer) => <p>{answer}</p>)}
+          </details>
+        ))}
+        <div class="actions">
+          <a class="btn btn--primary" href={camp.line}>私訊官方 LINE ↗</a>
+          <a href="#camp">回營隊資訊 ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  section { scroll-margin-top: calc(72px + env(safe-area-inset-top, 0px)); }
+  .hero { position: relative; overflow: hidden; padding: calc(106px + env(safe-area-inset-top, 0px)) 0 40px; }
+  .hero :global(.orbit) { width: min(58vw, 820px); right: -3%; top: -10%; transform: rotate(-22deg); }
+  .hero-grid {
+    position: relative; display: grid; grid-template-columns: 1.3fr 1fr;
+    grid-template-areas: "title poster" "info poster"; align-items: center;
+  }
+  .title { grid-area: title; align-self: end; }
+  .eyebrow { font-size: 1rem; letter-spacing: .09em; }
+  h1 { font-size: clamp(1.65rem, 3.8vw, 3.15rem); font-weight: 900; margin: 0; }
+  h1 span { display: block; color: var(--lime); font-size: 1.6em; }
+  .poster {
+    grid-area: poster; width: min(30vw, 334px); justify-self: center;
+    transform: rotate(3deg); transition: transform .25s; box-shadow: 0 14px 45px #02091f88;
+  }
+  .poster:hover { transform: rotate(0) scale(1.025); }
+  .poster img { width: 100%; height: auto; border-radius: 6px; }
+  .info { grid-area: info; align-self: start; }
+  ul, ol { list-style: none; padding: 0; }
+  ul { font-size: clamp(1rem, 1.6vw, 1.16rem); margin: 18px 0; }
+  ul li { display: flex; gap: .65em; margin-block: .3em; align-items: flex-start; }
+  svg { margin-top: .26em; color: var(--sky); flex: none; }
+  .deadline, .notice { color: #d6e5ff; font-size: .94rem; }
+  .deadline a { color: var(--sky); display: inline-block; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .btn { padding: .72em 1.25em; justify-content: center; }
+  .pdf, .notice, .more { display: inline-flex; align-items: center; min-height: 44px; }
+  .pdf { padding-inline: 6px; }
+  .notice { color: #ffda91; }
+  a { text-underline-offset: .23em; }
+  .index { background: white; border-bottom: 1px solid var(--line); }
+  .index .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .index a {
+    text-decoration: none; font-weight: 700; text-align: center; position: relative;
+    padding-block: 18px; font-size: clamp(.93rem, 1.7vw, 1.15rem);
+  }
+  .index a:hover { color: var(--blue); background: var(--paper); }
+  .index a + a::before { content: ''; position: absolute; left: 0; inset-block: 32%; border-left: 1px solid var(--line); }
+  .section { padding-block: clamp(36px, 5vw, 68px); }
+  h2 { font-size: clamp(1.55rem, 3.6vw, 2.35rem); font-weight: 900; margin-bottom: .65em; }
+  h2::before { content: ''; display: inline-block; width: .9em; height: .1em; background: var(--blue); vertical-align: middle; margin-right: .5em; }
+  h3 { font-size: 1.28rem; }
+  .section p { color: var(--muted); font-size: 1.04rem; }
+  .section strong { color: var(--navy); }
+  article { display: flex; gap: 20px; background: var(--ice); border-radius: var(--radius-sm); padding: 26px; }
+  article span { font-size: 1.42rem; color: var(--navy-3); font-weight: 700; }
+  article div { padding-left: 20px; border-left: 1px solid #bbcfed; }
+  article p, .story p, ol p { margin: 0; }
+  .fees { margin: 1.3em 0 0; }
+  .warning { background: #fff7e7; padding: 14px 18px; border-left: 4px solid #efa92f; }
+  ol { margin: 28px 0; }
+  ol h3 { display: flex; align-items: center; gap: 10px; }
+  ol span { display: grid; place-items: center; border-radius: 50%; background: var(--navy-3); color: white; width: 32px; height: 32px; font-size: 1rem; }
+  .story { text-decoration: none; }
+  .story h3 { margin-top: 18px; }
+  .story:hover h3, .story span, .more, .split p a { color: #2053c4; }
+  .more { margin: 12px 16px 0 0; font-weight: 700; }
+  .split { display: grid; gap: 24px; }
+  #team { border-top: 1px solid var(--line); }
+  details { padding: 0 18px; margin-bottom: 10px; background: white; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+  summary { display: flex; gap: 8px; justify-content: space-between; align-items: center; padding: 16px 0; list-style: none; cursor: pointer; font-weight: 700; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--blue); font-size: 1.4rem; line-height: 1; }
+  details[open] summary::after { content: '−'; }
+  #faq .actions { margin-top: 24px; gap: 20px; }
+  @media (min-width: 860px) {
+    ol { grid-template-columns: repeat(3, 1fr); }
+    .split { grid-template-columns: 1fr 1.65fr; gap: 6%; }
+  }
+  @media (max-width: 760px) {
+    .hero { padding: calc(92px + env(safe-area-inset-top, 0px)) 0 14px; }
+    .hero-grid { grid-template-areas: "title poster" "info info"; grid-template-columns: 1fr auto; }
+    .hero :global(.orbit) { top: 1%; right: -14%; }
+    .poster { width: clamp(62px, 20vw, 112px); margin-right: 5px; }
+    .eyebrow { font-size: .85rem; margin-bottom: .6em; }
+    h1 { font-size: clamp(1.1rem, 4.9vw, 2.1rem); }
+    h1 span { font-size: 1.85em; }
+    ul { margin: 16px 0 10px; }
+    .deadline { margin-bottom: 12px; }
+    .actions { gap: 8px; }
+    .btn { font-size: .94rem; padding: .7em 1em; }
+    .index .wrap { padding-inline: 4px; }
+    .index a { font-size: clamp(.77rem, 3.6vw, .94rem); padding: 16px 0; }
+    article { padding: 18px; gap: 12px; }
+    article div { padding-left: 12px; }
+    article span { font-size: 1.08rem; }
+  }
+  @media (max-width: 520px) {
+    .info .actions { display: grid; grid-template-columns: 1fr 1fr; }
+    .info .pdf { grid-column: 1 / -1; padding: 0; }
+    .deadline, .notice { font-size: .875rem; }
+  }
+  @media (max-width: 360px) {
+    ul { font-size: .9rem; }
+    ul li { gap: 6px; }
+    .deadline { font-size: .82rem; }
+  }
+</style>

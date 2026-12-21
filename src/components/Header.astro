@@ -3,7 +3,7 @@ import { nav } from '../data/nav';
 import { url } from '../scripts/utils';
 import Logo from './Logo.astro';
 const path = Astro.url.pathname;
-const isActive = (href: string) => path.startsWith(url(href));
+const isActive = (href: string) => path.replace(/\/?$/, '/').startsWith(url(href).replace(/\/?$/, '/'));
 ---
 <header class="site-header">
   <div class="wrap bar">
@@ -32,7 +32,7 @@ const isActive = (href: string) => path.startsWith(url(href));
     <div class="wrap">
       <a href={url()}><span class="en">HOME</span>首頁</a>
       {nav.map((n) => (
-        <a href={url(n.href)}><span class="en">{n.en}</span>{n.label}</a>
+        <a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}><span class="en">{n.en}</span>{n.label}</a>
       ))}
     </div>
   </nav>
@@ -73,7 +73,11 @@ const isActive = (href: string) => path.startsWith(url(href));
   .mobile-nav {
     display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease);
   }
-  .mobile-nav > .wrap { overflow: hidden; }
+  .mobile-nav > .wrap { overflow: hidden; visibility: hidden; }
+  :global(body.menu-open) .mobile-nav > .wrap {
+    visibility: visible; overflow-y: auto; max-height: calc(100dvh - 72px - env(safe-area-inset-top, 0px));
+  }
+  .mobile-nav a[aria-current] { color: var(--lime); }
   :global(body.menu-open) .mobile-nav { grid-template-rows: 1fr; }
   .mobile-nav a {
     display: flex; justify-content: space-between; align-items: baseline; text-decoration: none;
@@ -81,9 +85,12 @@ const isActive = (href: string) => path.startsWith(url(href));
   }
   .mobile-nav a:last-child { border: 0; margin-bottom: 1rem; }
   .mobile-nav .en { order: 2; font-size: .75rem; color: var(--sky); letter-spacing: .2em; }
-  @media (min-width: 960px) {
+  @media (min-width: 1000px) {
     .desktop-nav { display: flex; }
     .nav-toggle, .mobile-nav { display: none; }
+  }
+  @media (max-width: 360px) {
+    .bar { gap: 4px; padding-inline: 12px; }
   }
   @media (max-width: 480px) {
     .brand-text small { display: none; }
