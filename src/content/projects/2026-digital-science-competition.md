@@ -1,5 +1,5 @@
 ---
-title: 數位化科學競賽
+title: 第五屆數位化科學競賽
 titleEn: Digital Science Competition
 year: 2026
 date: 2026-09-19
@@ -16,7 +16,7 @@ gallery:
   - src: images/projects/digital-science/03.jpg
     alt: 參賽學生操作器材並記錄實驗結果
 description: 支援數位化科學競賽的現場執行，讓比賽流程順利進行。
-about: 高雄大學科學傳播社社員以工作人員身分參與數位化科學競賽的現場執行。
+about: 第五屆數位化科學競賽有 120 人參與。社員從賽前培訓到當天擔任關主，協助參賽者依序完成實驗關卡。
 ourRole: [活動支援, 關卡關主, 現場引導]
 partners: [國立高雄大學理學院科學教育中心]
 location: 國立高雄大學理學院 1 樓

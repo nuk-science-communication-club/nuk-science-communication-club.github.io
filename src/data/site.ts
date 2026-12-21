@@ -33,6 +33,7 @@ export const categories = {
   outreach: { label: '科普推廣', en: 'Outreach' },
   workshop: { label: '工作坊', en: 'Workshop' },
   event: { label: '大型活動協作', en: 'Event Support' },
+  club: { label: '社課與培訓', en: 'Club Training' },
   member: { label: '社員專案', en: 'Member Project' },
 } as const;
 

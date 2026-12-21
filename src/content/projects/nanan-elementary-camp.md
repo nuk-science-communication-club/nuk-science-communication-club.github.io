@@ -2,7 +2,7 @@
 title: 南安國小自走車科學營隊
 titleEn: Self-driving Car Camp at Nanan Elementary School
 year: 2026
-date: 2026-01-27
+date: 2026-07-03
 category: school
 involvement: 教學與活動協作
 tags: [Teaching, 自走車, STEM]
@@ -20,10 +20,11 @@ about: 社員參與南安國小的自走車科學營隊，陪伴學生從操作�
 ourRole: [實作引導, 自走車教學, 現場協作]
 partners: [南安國小]
 location: 南安國小
+result: { students: 24 }
 ---
 
 - 認識自走車與軌道運行方式
 - 在電腦前嘗試程式控制
 - 透過實際測試觀察車子的反應
 
-> ✏️ 活動內容依現場照片整理；參與人數與詳細成果待確認。
+2026 年 7 月 3 日，24 位學生參加自走車營，社員擔任助教，陪學生完成程式操作與軌道測試。

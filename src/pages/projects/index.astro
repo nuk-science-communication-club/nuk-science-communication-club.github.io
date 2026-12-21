@@ -2,13 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import Photo from '../../components/Photo.astro';
 import { categories } from '../../data/site';
 import { getProjects, url } from '../../scripts/utils';
 
 const projects = await getProjects();
 const activities = projects.filter((p) => p.data.category !== 'member');
 const members = projects.filter((p) => p.data.category === 'member');
-const activityCats = (['school', 'outreach', 'workshop', 'event'] as const).filter((c) =>
+const activityCats = (['school', 'outreach', 'workshop', 'event', 'club'] as const).filter((c) =>
   activities.some((p) => p.data.category === c),
 );
 ---
@@ -17,6 +18,7 @@ const activityCats = (['school', 'outreach', 'workshop', 'event'] as const).filt
     <nav class="jump" aria-label="分區">
       <a href="#activities" class="btn btn--lime">ACTIVITIES</a>
       <a href="#members" class="btn btn--ghost">MEMBER PROJECTS</a>
+      <a href="#awards" class="btn btn--ghost">社員競賽成果</a>
     </nav>
   </PageHero>
 
@@ -51,6 +53,22 @@ const activityCats = (['school', 'outreach', 'workshop', 'event'] as const).filt
       </div>
     </div>
   </section>
+  <section id="awards" class="section section--ice">
+    <div class="wrap awards">
+      <div>
+        <p class="eyebrow en">2026 · Competitions</p>
+        <h2 class="h-section">社員競賽成果</h2>
+        <p class="lead">GreenMind 把自走車與感測技術帶進芭樂果園。在全國低碳生活企劃專題競賽中，來自 53 所學校的 175 組團隊報名，6 組進入決賽，GreenMind 拿下第一名。</p>
+        <ul>
+          <li><time datetime="2026-11-27">11/27</time><div>第 14 屆激發學生創意競賽<strong>GreenMind・創業實作組第二名</strong></div></li>
+          <li><time datetime="2026-11-20">11/20</time><div>全國低碳生活企劃專題競賽<strong>GreenMind・第一名</strong></div></li>
+          <li><time datetime="2026-06-06">06/06</time><div>第一屆全國傑出學生「科普 AI」壁報競賽<strong>謝昀哲・智能生產組銀牌獎</strong></div></li>
+          <li><time datetime="2026-04-22">04/22</time><div>永續高雄青年創業挑戰賽<strong>GreenMind・通過書審，入圍初賽</strong></div></li>
+        </ul>
+      </div>
+      <Photo src="images/projects/2026/challenge.jpg" alt="GreenMind 團隊在永續高雄青年創業挑戰賽初賽合影" />
+    </div>
+  </section>
 </Layout>
 
 <script>
@@ -69,6 +87,12 @@ const activityCats = (['school', 'outreach', 'workshop', 'event'] as const).filt
 </script>
 
 <style>
+  .awards { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 960px) { .awards { grid-template-columns: 1.25fr 1fr; gap: 64px; } }
+  .awards ul { list-style: none; margin: 24px 0 0; padding: 0; }
+  .awards li { display: flex; gap: 20px; border-top: 1px solid var(--line); padding: 14px 0; }
+  .awards time { color: var(--navy-3); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .awards strong { display: block; color: var(--navy); }
   .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
   .jump .btn { font-family: var(--font-en); font-size: .85rem; letter-spacing: .08em; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 32px; }

@@ -35,7 +35,7 @@ const partners = [...new Set(projects.flatMap((p) => p.data.partners))].sort();
               {projects.filter((p) => p.data.year === y).map((p) => (
                 <li data-year={y} data-category={p.data.category} data-partners={p.data.partners.join('|')}>
                   <a href={url(`projects/${p.id}`)}>
-                    <span class="date en">{p.data.date.toISOString().slice(5, 7)}月</span>
+                    <span class="date en">{p.data.period ?? `${p.data.date.toISOString().slice(5, 7)}月`}</span>
                     <span class="t">
                       <strong>{p.data.title}</strong>
                       <small>{categories[p.data.category].label}・{p.data.involvement}{p.data.partners.length ? `・${p.data.partners.join('、')}` : ''}</small>
@@ -85,13 +85,14 @@ const partners = [...new Set(projects.flatMap((p) => p.data.partners))].sort();
   .timeline { position: relative; }
   .year-block { display: grid; gap: 8px 40px; margin-bottom: 48px; }
   @media (min-width: 800px) { .year-block { grid-template-columns: 160px 1fr; } }
-  .year { font-size: clamp(2.4rem, 6vw, 4rem); color: var(--navy); line-height: 1; position: sticky; top: 90px; align-self: start; margin: 0; }
+  .year { font-size: clamp(2.4rem, 6vw, 4rem); color: var(--navy); line-height: 1; margin: 0; }
+  @media (min-width: 800px) { .year { position: sticky; top: 90px; align-self: start; } }
   ul { list-style: none; padding: 0 0 0 22px; margin: 0; border-left: 2px solid var(--line); }
   li { position: relative; }
   li::before { content: ''; position: absolute; left: -29px; top: 26px; width: 12px; height: 12px; border-radius: 50%; background: var(--white); border: 3px solid var(--blue); }
   li a { display: flex; gap: 16px; align-items: center; padding: 16px 12px; border-radius: var(--radius-sm); text-decoration: none; transition: background .2s; }
   li a:hover { background: var(--ice); }
-  .date { font-size: .85rem; color: var(--muted); flex: none; width: 3em; }
+  .date { font-size: .85rem; color: var(--muted); flex: none; width: 4.5em; }
   .t { display: flex; flex-direction: column; flex: 1; }
   .t small { color: var(--muted); }
   .go { color: var(--blue); transition: transform .2s; }

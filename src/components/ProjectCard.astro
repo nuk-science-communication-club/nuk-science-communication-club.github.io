@@ -6,7 +6,7 @@ import { url } from '../scripts/utils';
 interface Props { project: CollectionEntry<'projects'>; delay?: number }
 const { project, delay = 0 } = Astro.props;
 const d = project.data;
-const variants = { school: 'blue', outreach: 'sky', workshop: 'navy', event: 'navy', member: 'lime' } as const;
+const variants = { school: 'blue', outreach: 'sky', workshop: 'navy', event: 'navy', club: 'blue', member: 'lime' } as const;
 const externalSite = d.category === 'member' ? d.externalLink : undefined;
 const cardHref = externalSite?.url ?? url(`projects/${project.id}`);
 ---

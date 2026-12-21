@@ -7,7 +7,7 @@ import ActivityMap from '../components/ActivityMap.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CtaPair from '../components/CtaPair.astro';
 import { site } from '../data/site';
-import { url, asset, getProjects } from '../scripts/utils';
+import { url, getProjects } from '../scripts/utils';
 
 const projects = await getProjects();
 const greenmind = projects.find((p) => p.id === 'greenmind');
@@ -18,7 +18,7 @@ const latest = [
 
 // 名稱含「待」的（待補／待確認）先不列入統計
 const partners = new Set(projects.flatMap((p) => p.data.partners).filter((n) => !n.includes('待')));
-const schools = projects.filter((p) => p.data.category === 'school' && p.data.partners.some((n) => n.includes('國中'))).length;
+const schools = [...partners].filter((name) => name.endsWith('國中')).length;
 // 社團足跡年數不只涵蓋目前已上架活動的年份。
 const footprintYears = 4;
 
@@ -26,7 +26,7 @@ const heroShots = [
   { src: 'images/hero/car.jpg', alt: '學生觀察自走車在軌道上運行', v: 'blue' },
   { src: 'images/hero/class.jpg', alt: '社員在國中科學教室陪伴學生上課', v: 'sky' },
   { src: 'images/hero/experiment.jpg', alt: '國中生動手操作科學實驗器材', v: 'navy' },
-  { src: 'images/hero/fair.jpg', alt: '科普市集攤位上，社員與參與者互動', v: 'lime' },
+  { src: 'images/projects/2026/science-day.jpg', alt: '高雄科學日攤位上，孩子體驗 3D 列印作品', v: 'lime' },
 ] as const;
 
 const whatWeDo = [
@@ -36,10 +36,10 @@ const whatWeDo = [
 ];
 
 const action = [
-  { title: '校園科學教育', en: 'SCHOOL PROGRAMS', text: '到蚵寮、彌陀、燕巢、鳳翔國中開設每週科學社團課程。', icon: '🏫' },
-  { title: '科普推廣', en: 'OUTREACH', text: '北、中、南部科普活動，科普市集與互動攤位。', icon: '🧪' },
-  { title: '工作坊', en: 'WORKSHOPS', text: '校內 STEM 與科學實作工作坊，零基礎也能完成作品。', icon: '🛠️' },
-  { title: '大型活動協作', en: 'EVENT SUPPORT', text: '以協作／支援身分參與數位化科學競賽、高雄盃機器人挑戰賽等活動。', icon: '🤖' },
+  { title: '社課等 28 場活動', en: 'CLUB LIFE', text: '社課、課程研討與招生活動共 415 人次參與，社員從 32 人增至 49 人。', photo: 'lesson', alt: '社員試做角運動教案', id: '2026-club-training' },
+  { title: '5 場跨系工作坊', en: 'WORKSHOPS', text: '130 人次參與，從 3D 列印、雷射切割到離線 AI 語音控制，讓不同科系的同學一起動手做。', photo: 'laser', alt: '雷射切割課的繪圖示範', id: '2026-campus-workshops' },
+  { title: '4 所合作國中', en: 'SCHOOL PROGRAMS', text: '兩學期共 7 校次，約 166 人參與。蚵寮國中春季班每組都完成了自走車和水火箭的挑戰。', photo: 'keliao', alt: '社員在蚵寮國中協助實作', id: '2026-school-programs' },
+  { title: '2 天高雄科學日', en: 'OUTREACH', text: '在高雄市立圖書館總館，我們示範 3D 列印、帶孩子闖關，也支援大會服務台和舞台。', photo: 'booth', alt: '親子在科學日攤位體驗作品', id: '2026-kaohsiung-science-day' },
 ];
 
 const perks = [
@@ -58,7 +58,7 @@ const perks = [
         <h1 class="h-display">做酷科技，<br />把科學<span class="hl">帶出去</span>。</h1>
         <p class="lead">從第一次動手做，到第一次站上講台，<br />再到做出屬於自己的專案。</p>
         <div class="hero-cta">
-          <a class="btn btn--primary" href="#what">看看我們在做什麼 <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn--primary" href="#highlights">看 2026 活動成果 <span class="arrow" aria-hidden="true">↓</span></a>
           <a class="btn btn--ghost" href={url('join')}>加入我們</a>
         </div>
       </div>
@@ -87,7 +87,7 @@ const perks = [
         ))}
       </div>
       <div class="stats reveal">
-        <div><strong class="en" data-count={projects.length}>{projects.length}</strong><span>累積活動與專案</span></div>
+        <div><strong class="en" data-count={projects.length}>{projects.length}</strong><span>活動與專案紀錄</span></div>
         <div><strong class="en" data-count={schools}>{schools}</strong><span>合作國中科學社團</span></div>
         <div><strong class="en" data-count={partners.size}>{partners.size}</strong><span>合作單位</span></div>
         <div><strong class="en" data-count={footprintYears}>{footprintYears}</strong><span>年的足跡</span></div>
@@ -124,8 +124,9 @@ const perks = [
             <div class="tags">{greenmind.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
             <div class="feature-cta">
               {greenmind.data.externalLink && (
-                <a class="btn btn--primary" href={greenmind.data.externalLink.url}>前往 Greenmind 專案網站 ↗</a>
+                <a class="btn btn--primary" href={greenmind.data.externalLink.url}>前往 GreenMind 專案網站 ↗</a>
               )}
+              <a class="btn btn--ghost" href={url('projects/#awards')}>看社員競賽成果 →</a>
             </div>
           </div>
         </article>
@@ -135,18 +136,19 @@ const perks = [
   )}
 
   <!-- 05 SCIENCE IN ACTION -->
-  <section class="section section--white">
+  <section id="highlights" class="section section--white">
     <div class="wrap">
       <p class="eyebrow en reveal">Science in action</p>
-      <h2 class="h-section reveal">科學，不只發生在社課教室。</h2>
+      <h2 class="h-section reveal">2026 活動成果</h2>
+      <p class="lead reveal">這一年，我們把社課裡試過的實驗帶到四所國中，也在校外擺了 8 場科普攤位、支援 4 項大型賽事，第一次自行接待高中職參訪團。</p>
       <div class="action">
         {action.map((a, i) => (
-          <div class="action-item reveal" data-delay={i}>
-            <span class="action-icon" aria-hidden="true">{a.icon}</span>
+          <a class="action-item reveal" data-delay={i} href={url(`projects/${a.id}/`)}>
+            <Photo src={`images/projects/2026/${a.photo}.jpg`} alt={a.alt} ratio="16 / 10" />
             <p class="en action-en">{a.en}</p>
-            <h3>{a.title}</h3>
+            <h3>{a.title} <span aria-hidden="true">→</span></h3>
             <p>{a.text}</p>
-          </div>
+          </a>
         ))}
       </div>
     </div>
@@ -159,7 +161,7 @@ const perks = [
         <p class="eyebrow en reveal">Where we've been</p>
         <h2 class="h-section reveal">我們去過哪裡？</h2>
         <p class="lead reveal"><strong style="color:#fff">從高雄大學出發，讓科學走進更多地方。</strong></p>
-        <p class="reveal" style="color:#b8c6e6">目前與高雄地區多所國中合作科學社團，未來將逐步加入全台科普活動足跡。</p>
+        <p class="reveal" style="color:#b8c6e6">我們在高雄四所國中帶科學社團，也把物理實驗帶到嘉義、新竹和臺北。暑假，社員第一次擔任教師研習講師，和 25 位高中職老師一起做循跡自走車。</p>
         <a class="btn btn--lime reveal" href={url('collaborate')}>邀請我們到你的學校 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <ActivityMap />
@@ -171,8 +173,8 @@ const perks = [
     <div class="wrap">
       <div class="head-row">
         <div>
-          <p class="eyebrow en reveal">Latest projects</p>
-          <h2 class="h-section reveal">我們正在累積的足跡。</h2>
+          <p class="eyebrow en reveal">Featured projects</p>
+          <h2 class="h-section reveal">精選活動紀錄</h2>
         </div>
         <a class="btn btn--ghost reveal" href={url('projects')} style="color:var(--navy)">看全部活動 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
@@ -282,9 +284,9 @@ const perks = [
 
   /* ACTION */
   .action { display: grid; gap: 20px; margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
-  .action-item { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s, opacity .8s var(--ease); }
+  .action-item { text-decoration: none; color: var(--navy); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 20px 24px; overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s, opacity .8s var(--ease); }
   .action-item.is-in:hover { transform: translateY(-4px); box-shadow: var(--shadow); background: var(--white); }
-  .action-icon { font-size: 2rem; display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 40% 60% 55% 45%; background: var(--ice); margin-bottom: 18px; }
+  .action-item :global(.photo) { margin: 0 -20px 20px; border-radius: 0; }
   .action-en { font-size: .75rem; font-weight: 700; letter-spacing: .18em; color: var(--blue); margin-bottom: .3em; }
   .action-item h3 { font-size: 1.3rem; }
   .action-item p:last-child { color: var(--muted); margin: 0; font-size: .95rem; }

@@ -35,6 +35,7 @@ const results = [
   { n: r.students, l: '參與學生' },
   { n: r.hours, l: '活動時數' },
   { n: r.sessions, l: '場次' },
+  { n: r.attendances, l: '參與人次' },
 ].filter((x) => x.n != null);
 let n = 0;
 const num = () => String(++n).padStart(2, '0');
@@ -62,7 +63,7 @@ const num = () => String(++n).padStart(2, '0');
   <article class="wrap body">
     <aside class="facts">
       <dl>
-        <div><dt>年份</dt><dd>{d.year}</dd></div>
+        <div><dt>{d.period ? '活動期間' : '年份'}</dt><dd>{d.year} 年 {d.period}</dd></div>
         <div><dt>類型</dt><dd>{cat.label}</dd></div>
         <div><dt>高雄大學科學傳播社的角色</dt><dd>{d.involvement}</dd></div>
         {d.partners.length > 0 && <div><dt>合作單位</dt><dd>{d.partners.join('、')}</dd></div>}
@@ -94,17 +95,15 @@ const num = () => String(++n).padStart(2, '0');
         <div class="prose"><Content /></div>
       </section>
 
-      <section class="block">
-        <p class="num en">{num()} GALLERY</p>
-        <h2>活動照片</h2>
-        <div class="gallery">
-          {d.gallery.length > 0
-            ? d.gallery.map((g) => <Photo src={g.src} alt={g.alt} ratio="4 / 3" />)
-            : ['操作／教學的照片', '討論／製作的照片', '互動的照片'].map((h, i) => (
-                <Photo hint={h} ratio="4 / 3" variant={(['sky', 'blue', 'navy'] as const)[i]} />
-              ))}
-        </div>
-      </section>
+      {d.gallery.length > 0 && (
+        <section class="block">
+          <p class="num en">{num()} GALLERY</p>
+          <h2>活動照片</h2>
+          <div class="gallery">
+            {d.gallery.map((g) => <Photo src={g.src} alt={g.alt} ratio="4 / 3" />)}
+          </div>
+        </section>
+      )}
 
       {results.length > 0 && (
         <section class="block">

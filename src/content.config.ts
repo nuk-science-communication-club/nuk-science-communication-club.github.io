@@ -11,8 +11,8 @@ const projects = defineCollection({
     titleEn: z.string().optional(),
     year: z.number(),
     date: z.coerce.date(),
-    // school 校園科學教育｜outreach 科普推廣｜workshop 工作坊｜event 大型活動協作｜member 社員專案
-    category: z.enum(['school', 'outreach', 'workshop', 'event', 'member']),
+    period: z.string().optional(),
+    category: z.enum(['school', 'outreach', 'workshop', 'event', 'club', 'member']),
     // 高雄大學科學傳播社在活動中的身分：主辦、活動協作、活動支援、志工／工作人員、社員專案…
     involvement: z.string().default('主辦'),
     tags: z.array(z.string()).default([]),
@@ -32,6 +32,7 @@ const projects = defineCollection({
         students: z.number().optional(),
         hours: z.number().optional(),
         sessions: z.number().optional(),
+        attendances: z.number().optional(),
       })
       .default({}),
     story: z.object({ quote: z.string(), author: z.string() }).optional(),
