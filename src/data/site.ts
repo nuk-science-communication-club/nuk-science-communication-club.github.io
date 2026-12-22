@@ -25,7 +25,8 @@ export const site = {
   },
 
   // Google Analytics 4 評估 ID（例：G-XXXXXXXXXX），留空則不載入
-  gaId: '',
+  gaId: import.meta.env.PUBLIC_GA_ID ?? 'G-LPTPRFC3FJ',
+  gaHost: 'nuk-science-communication-club.github.io',
 };
 
 export const categories = {

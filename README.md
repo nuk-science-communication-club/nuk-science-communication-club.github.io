@@ -64,6 +64,25 @@ npm run build    # 輸出到 dist/
 
 FAQ 在 `src/pages/join.astro` 最上面的 `faq` 陣列。
 
+### 官網流量與營隊宣傳
+
+GA4 使用 `src/data/site.ts` 的 `gaId`，預設僅在正式網域收集資料。若更換網域，請同步調整 `gaHost` 和 GA4 串流網址。建置時可用 `PUBLIC_GA_ID` 指定測試資源並允許本機測試。若沒有設定 ID，網站不載入分析程式，也不顯示分析設定。訪客可從頁尾「隱私權與流量分析設定」停用，此選擇保存在目前的瀏覽器。
+
+自訂事件集中在 `src/components/Analytics.astro`，依連結目的地判斷。換季更新 `src/data/camp.ts` 就會套用新網址。
+
+| 事件 | 記錄的操作 |
+| --- | --- |
+| `camp_register_click` | 點擊線上報名表 |
+| `camp_line_click` | 點擊營隊官方 LINE |
+| `camp_brochure_click` | 點擊活動簡章 |
+| `camp_poster_download` | 點擊開啟海報 PDF，無法確認是否存檔 |
+| `instagram_click` | 點擊社團 Instagram |
+| `join_club_click` | 點擊加入我們頁面的入口 |
+
+2027 寒假營隊宣傳連結使用 `/parents/?utm_source=instagram&utm_medium=social&utm_campaign=winter_camp_2027`。依管道更換來源和媒介，保留同一活動名稱。不要在網址或事件參數放姓名、電話或表單答案。
+
+在 GA4 依「工作階段廣告活動」篩選 `winter_camp_2027`，再按「工作階段來源/媒介」分組。比較各管道時，以同一管道中曾點擊報名表的使用者數除以進站使用者數。重複點擊會增加事件次數，同一位使用者也可能出現在多個管道，合計請用報表的去重總計。實際完成報名人數請另查 Google 表單。
+
 ## 部署到 GitHub Pages（第一次）
 
 1. 在 GitHub 建立 repo（例如 `nuk-scicomm`），把這個資料夾 push 上去

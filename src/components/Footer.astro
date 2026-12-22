@@ -3,6 +3,8 @@ import { site } from '../data/site';
 import { nav } from '../data/nav';
 import { url } from '../scripts/utils';
 import Logo from './Logo.astro';
+interface Props { analyticsEnabled: boolean }
+const { analyticsEnabled } = Astro.props;
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -21,7 +23,17 @@ import Logo from './Logo.astro';
         <p><strong>Instagram</strong>　<a href={site.instagram} target="_blank" rel="noopener">{site.instagramHandle}</a></p>
       </div>
     </div>
-    <p class="copy">© {new Date().getFullYear()} {site.name}</p>
+    <div class="copy">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      {analyticsEnabled && (
+        <details>
+          <summary>隱私權與流量分析設定</summary>
+          <p>本網站預設使用 Google Analytics 4 和 Cookie，統計瀏覽頁面、停留時間、流量來源、裝置、概略地區與連結點擊，協助社團改善網站及評估活動宣傳成效。官網只記錄報名連結的點擊，不會將報名表填答內容傳給 Google Analytics。</p>
+          <p>你可以隨時在此停用分析，設定會儲存在這個瀏覽器中，重新載入後生效。詳見 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW" target="_blank" rel="noopener">Google 如何使用資料</a>。</p>
+          <button type="button" id="analytics-toggle" hidden></button>
+        </details>
+      )}
+    </div>
   </div>
 </footer>
 <style>
@@ -36,4 +48,8 @@ import Logo from './Logo.astro';
   nav a:hover, .contact a:hover { color: var(--white); }
   .contact strong { color: var(--white); }
   .copy { margin: 56px 0 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); font-size: .8rem; }
+  details { margin-top: 12px; max-width: 48rem; font-size: .9rem; }
+  summary { cursor: pointer; color: var(--sky); width: fit-content; }
+  details p { margin: 12px 0; }
+  #analytics-toggle { background: transparent; color: var(--white); font: inherit; border: 1px solid var(--sky); border-radius: 8px; padding: 9px 16px; cursor: pointer; }
 </style>

@@ -1,0 +1,63 @@
+---
+import { site } from '../data/site';
+import { camp } from '../data/camp';
+import { url } from '../scripts/utils';
+
+const events = {
+  [camp.form]: 'camp_register_click',
+  [camp.line]: 'camp_line_click',
+  [camp.brochure]: 'camp_brochure_click',
+  [url(camp.poster)]: 'camp_poster_download',
+  [site.instagram]: 'instagram_click',
+  [url('join')]: 'join_club_click',
+};
+---
+<script is:inline define:vars={{ id: site.gaId, events, host: site.gaHost, test: Boolean(import.meta.env.PUBLIC_GA_ID) }}>
+  const allowed = test || location.hostname === host;
+  const preference = 'nuk-analytics-off';
+  let enabled = false;
+  try {
+    enabled = allowed && localStorage.getItem(preference) !== '1';
+  } catch {
+    // Keep analytics off if the browser cannot read the visitor's preference.
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('#analytics-toggle');
+    if (!toggle || !allowed) return;
+    toggle.textContent = enabled ? '停用流量分析' : '啟用流量分析';
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      try {
+        localStorage.setItem(preference, enabled ? '1' : '0');
+        window['ga-disable-' + id] = enabled;
+        location.reload();
+      } catch {
+        toggle.textContent = '瀏覽器無法儲存偏好，請允許網站儲存資料後重試';
+      }
+    });
+  });
+
+  if (enabled) {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.append(tag);
+
+    const targets = new Map(Object.entries(events).map(([href, name]) => [
+      new URL(href, document.baseURI).href, name,
+    ]));
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest?.('a[href]');
+      const name = link && targets.get(link.href);
+      if (name) gtag('event', name);
+    }, true);
+  }
+</script>
